@@ -22,7 +22,7 @@ def create_chart_figure(df: pd.DataFrame, ticker: str = "Stock") -> go.Figure:
 
     Returns:
         go.Figure: Configured Plotly figure.
-    """
+    """				
     fig = make_subplots(
         rows=3,
         cols=1,
