@@ -1,7 +1,7 @@
 """FastAPI backend for Stock BUY/SELL Signal Web App.
 Endpoints:
-- GET /api/health -> {"status": "ok"}
-- GET /api/signal?ticker=TCS.NS&period=1y&interval=1d
+- GET /api/health (and /health) -> {"status": "ok"}
+- GET /api/signal (and /signal) -> detailed indicator arrays, signals, and backtest stats
 """
 
 import os
@@ -9,15 +9,17 @@ from typing import Dict, Any, List, Optional
 import numpy as np
 import pandas as pd
 import yfinance as yf
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 app = FastAPI(
     title="Stock BUY/SELL Signal API",
     description="Stock indicator computation, signal evaluation, and backtesting API",
-    version="1.0.0"
+    version="1.1.0",
+    docs_url="/docs",
+    openapi_url="/openapi.json"
 )
 
 # Enable CORS for local and deployed frontend
@@ -28,6 +30,20 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def normalize_vercel_paths(request: Request, call_next):
+    """Normalizes path variations that Vercel serverless rewrites may pass."""
+    path = request.scope.get("path", "")
+    for prefix in ["/api/index.py", "/index.py"]:
+        if path.startswith(prefix):
+            remainder = path[len(prefix):]
+            if not remainder.startswith("/"):
+                remainder = "/" + remainder
+            request.scope["path"] = remainder
+            break
+    return await call_next(request)
 
 
 def evaluate_signal_rule(
@@ -74,6 +90,7 @@ def compute_indicators(df: pd.DataFrame) -> pd.DataFrame:
     - EMA 20 and EMA 50
     - RSI (14) with Wilder's smoothing
     - MACD (12, 26, 9) with histogram
+    - ATR (14) Average True Range
     """
     df = df.copy()
 
@@ -89,6 +106,8 @@ def compute_indicators(df: pd.DataFrame) -> pd.DataFrame:
         raise ValueError("Price data must contain a 'Close' column.")
 
     close = df["Close"].astype(float)
+    high = df["High"].astype(float) if "High" in df.columns else close
+    low = df["Low"].astype(float) if "Low" in df.columns else close
 
     # 1. EMA 20 & 50
     df["EMA_20"] = close.ewm(span=20, adjust=False).mean()
@@ -109,6 +128,14 @@ def compute_indicators(df: pd.DataFrame) -> pd.DataFrame:
     df["MACD"] = ema12 - ema26
     df["MACD_signal"] = df["MACD"].ewm(span=9, adjust=False).mean()
     df["MACD_hist"] = df["MACD"] - df["MACD_signal"]
+
+    # 4. ATR (14)
+    prev_close = close.shift(1)
+    tr1 = high - low
+    tr2 = (high - prev_close).abs()
+    tr3 = (low - prev_close).abs()
+    tr = pd.concat([tr1, tr2, tr3], axis=1).max(axis=1)
+    df["ATR"] = tr.ewm(com=13, min_periods=14, adjust=False).mean()
 
     # Generate signals
     signals = ["HOLD"] * len(df)
@@ -227,12 +254,16 @@ def clean_list(arr, decimals: int = 2) -> List[Optional[float]]:
     return clean
 
 
+# Register health check on /api/health and /health
 @app.get("/api/health")
+@app.get("/health")
 def health_check() -> Dict[str, str]:
     return {"status": "ok"}
 
 
+# Register signal endpoint on /api/signal and /signal
 @app.get("/api/signal")
+@app.get("/signal")
 def get_signal(
     ticker: str = Query("TCS.NS", description="Stock ticker symbol (e.g. TCS.NS, RELIANCE.NS, AAPL)"),
     period: str = Query("1y", pattern="^(1mo|3mo|6mo|1y|2y|5y|max)$", description="Data period"),
@@ -281,6 +312,7 @@ def get_signal(
     macd_arr = clean_list(df["MACD"])
     macd_sig_arr = clean_list(df["MACD_signal"])
     macd_hist_arr = clean_list(df["MACD_hist"])
+    atr_arr = clean_list(df["ATR"])
 
     # Buy and sell points for chart overlay
     buy_points = []
@@ -299,6 +331,7 @@ def get_signal(
     latest_signal = df["Signal"].iloc[latest_idx]
     latest_date = dates[latest_idx]
     latest_close = close_arr[latest_idx]
+    latest_atr = atr_arr[latest_idx] if len(atr_arr) > 0 else None
 
     # Last 10 signals (most recent 10 sessions evaluated)
     last_10_signals = []
@@ -312,6 +345,7 @@ def get_signal(
             "ema50": ema50_arr[i],
             "rsi": rsi_arr[i],
             "macd": macd_arr[i],
+            "atr": atr_arr[i],
         })
 
     return {
@@ -319,6 +353,7 @@ def get_signal(
         "latest_signal": latest_signal,
         "date": latest_date,
         "close_price": latest_close,
+        "atr": latest_atr,
         "last_10_signals": last_10_signals,
         "backtest_stats": backtest_stats,
         "dates": dates,
@@ -332,6 +367,7 @@ def get_signal(
         "macd": macd_arr,
         "macd_signal": macd_sig_arr,
         "macd_hist": macd_hist_arr,
+        "atr_series": atr_arr,
         "buy_points": buy_points,
         "sell_points": sell_points,
     }
@@ -342,6 +378,9 @@ public_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 if os.path.exists(public_path):
     @app.get("/")
     def serve_index():
+        scanner_file = os.path.join(public_path, "scanner.html")
+        if os.path.exists(scanner_file):
+            return FileResponse(scanner_file)
         index_file = os.path.join(public_path, "index.html")
         if os.path.exists(index_file):
             return FileResponse(index_file)
