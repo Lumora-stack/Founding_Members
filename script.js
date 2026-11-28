@@ -83,27 +83,7 @@
   }
 
   // ==========================================================================
-  // 1. LENIS SMOOTH SCROLLING
-  // ==========================================================================
-  if (typeof window.Lenis !== "undefined" && !prefersReducedMotion) {
-    const lenis = new window.Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1,
-    });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-  }
-
-  // ==========================================================================
-  // 2. INTRO LOADER: DECRYPTED TEXT & PROGRESS COUNTER
+  // 1. INTRO LOADER: DECRYPTED TEXT & PROGRESS COUNTER
   // ==========================================================================
   const loader = $("#introLoader");
   const decryptElem = $("#introDecryptText");
@@ -114,7 +94,7 @@
     const targetText = data.groupName ? data.groupName.toUpperCase() + "..." : "GROUP NAME LOADING...";
     const glyphs = "!@#$%^&*()_+-=[]{}|;:,.<>?/0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     let progress = 0;
-    const duration = 1200; // 1.2s loader
+    const duration = 1000; // 1s snappy loader
     const startTime = performance.now();
 
     function updateLoader(now) {
@@ -123,7 +103,6 @@
       progressFill.style.width = `${progress}%`;
       counterElem.textContent = `${progress}%`;
 
-      // Decrypted text effect: reveal characters as progress increases
       const revealedLength = Math.floor((progress / 100) * targetText.length);
       let output = targetText.slice(0, revealedLength);
       for (let i = revealedLength; i < targetText.length; i++) {
@@ -137,53 +116,16 @@
         decryptElem.textContent = targetText;
         setTimeout(() => {
           loader.classList.add("fade-out");
-          setTimeout(() => loader.remove(), 800);
-        }, 200);
+          setTimeout(() => loader.remove(), 500);
+        }, 150);
       }
     }
     requestAnimationFrame(updateLoader);
   }
 
   // ==========================================================================
-  // 3. CUSTOM BLOB CURSOR & CLICK SPARK
+  // 2. CLICK SPARK (INTERACTIVE CANVAS BURSTS)
   // ==========================================================================
-  const blobCursor = $("#blobCursor");
-  const blobDot = $("#blobCursorDot");
-  const sparkCanvas = $("#clickSparkCanvas");
-
-  if (blobCursor && blobDot && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let blobX = mouseX;
-    let blobY = mouseY;
-
-    window.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      blobDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-    }, { passive: true });
-
-    function renderCursor() {
-      blobX += (mouseX - blobX) * 0.15;
-      blobY += (mouseY - blobY) * 0.15;
-      blobCursor.style.transform = `translate(${blobX}px, ${blobY}px)`;
-      requestAnimationFrame(renderCursor);
-    }
-    requestAnimationFrame(renderCursor);
-
-    // Hover state expansion over clickable elements
-    const clickables = "a, button, input, select, textarea, .tilted-member-card, .gallery-card-item, .bento-card, .floating-bubble";
-    document.addEventListener("mouseover", (e) => {
-      if (e.target.closest(clickables)) {
-        blobCursor.classList.add("hovering");
-      }
-    });
-    document.addEventListener("mouseout", (e) => {
-      if (e.target.closest(clickables)) {
-        blobCursor.classList.remove("hovering");
-      }
-    });
-  }
 
   // Click Spark Particle System
   if (sparkCanvas) {
