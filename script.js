@@ -1,8 +1,44 @@
 (() => {
   "use strict";
 
-  const data = window.GANG_DATA;
-  if (!data) return;
+  // FAIL-SAFE LOADER DISMISSAL: Never get stuck on 0%
+  setTimeout(() => {
+    const el = document.getElementById("introLoader");
+    if (el) {
+      el.classList.add("fade-out");
+      setTimeout(() => el.remove(), 600);
+    }
+  }, 1600);
+
+  const fallbackData = {
+    groupName: "Group Name Loading",
+    tagline: "Eight besties. One group chat. Absolutely no plans that start on time.",
+    introParagraphs: [
+      "Some friendships begin with a hello. Ours probably began with somebody saying, “Are we actually going?” and eight people replying “On the way” from home.",
+      "We're a very serious gang of snack enthusiasts, memory collectors and professional laugh-until-it-hurts specialists. Plans are optional; showing up for each other never is."
+    ],
+    members: [
+      { name: "Praveenkumar G", nickname: "Praveenkumar G", photo: "images/praveenkumar.jpg", about: "Dependable when it counts, funny when it doesn't, and always ready to turn a normal hangout into a story we'll retell forever.", birthday: "1998-01-15", initials: "PG", color: "coral", role: "Original Founder", founderNumber: 1 },
+      { name: "Anuprithiga A", nickname: "Anuprithiga A", photo: "images/anuprithiga.jpg", about: "Small in size, enormous in heart. Brings the big energy, the best reactions and the kind of loyalty every gang needs.", birthday: "1998-03-22", initials: "AA", color: "lilac", role: "Original Founder", founderNumber: 2 },
+      { name: "Priyadharshini S", nickname: "Priyadharshini S", photo: "images/priyadharshini-s.jpg", about: "A walking dose of sunshine with a laugh that spreads faster than a group-chat rumour.", birthday: "1998-05-07", initials: "PS", color: "yellow", role: "Original Founder", founderNumber: 3 },
+      { name: "Abishek Ragul S", nickname: "Abishek Ragul S", photo: "images/abishek-ragul.jpg", about: "Good vibes, legendary one-liners and an uncanny talent for being right where the snacks are.", birthday: "1998-07-19", initials: "AR", color: "mint", role: "Original Founder", founderNumber: 4 },
+      { name: "Mounidharan V", nickname: "Mounidharan V", photo: "images/mounidharan.jpg", about: "Soft-hearted, big-hug energy and always there when a friend needs backup.", birthday: "1998-09-11", initials: "MV", color: "sky", role: "Original Founder", founderNumber: 5 },
+      { name: "Priyadharshini V", nickname: "Priyadharshini V", photo: "images/priyadharshini-v.jpg", about: "A little fizzy, a lot of fun. Can lift the mood in seconds and somehow remembers every tiny detail.", birthday: "1998-10-28", initials: "PV", color: "pink", role: "Original Founder", founderNumber: 6 },
+      { name: "Kalaiarasan T", nickname: "Kalaiarasan T", photo: "images/kalaiarasan.jpg", about: "Always up for a game, a laugh or a spontaneous plan that may or may not have been thought through.", birthday: "1998-11-06", initials: "KT", color: "orange", role: "Original Founder", founderNumber: 7 },
+      { name: "Swathi DR", nickname: "Swathi DR", photo: "images/swathi.jpg", about: "Three times the fun, triple the stories, and exactly the friend you want in your corner.", birthday: "1998-12-17", initials: "SD", color: "blue", role: "Original Founder", founderNumber: 8 }
+    ],
+    extendedMembers: [
+      { name: "Dinesh Kumar R", nickname: "Dinesh Kumar R", photo: "images/dinesh.jpg", about: "Master of spontaneous road trips.", birthday: "1999-02-14", initials: "DK", color: "cyan", role: "Extended Member", joined: "2021" },
+      { name: "Kavya M", nickname: "Kavya M", photo: "images/kavya.jpg", about: "The planner who tries to make plans start on time.", birthday: "1999-06-25", initials: "KM", color: "pink", role: "Extended Member", joined: "2022" },
+      { name: "Suresh P", nickname: "Suresh P", photo: "images/suresh.jpg", about: "Chief photographer and playlist curator.", birthday: "1998-08-30", initials: "SP", color: "green", role: "Extended Member", joined: "2023" }
+    ],
+    quotes: [
+      { text: "We didn't realise we were making memories, we just knew we were having fun.", author: "The Gang" }
+    ],
+    wishes: []
+  };
+
+  const data = window.GANG_DATA || fallbackData;
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
