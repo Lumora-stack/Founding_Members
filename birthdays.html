@@ -74,7 +74,7 @@
 
   <main>
     <!-- 1. BIRTHDAY HERO WITH 3D CAKE -->
-    <section class="section-shell birthday-hero-card" style="padding-top: calc(var(--nav-height) + 3rem);">
+    <section class="section-shell birthday-hero-card">
       <div class="eyebrow">
         <span class="eyebrow-dot"></span> CAKE PROTOCOL ACTIVATED
       </div>
@@ -88,12 +88,13 @@
       <!-- 3D FLOATING CAKE & BALLOONS CANVAS -->
       <div class="cake-3d-wrap">
         <canvas id="cake-3d-canvas" aria-hidden="true"></canvas>
+        <div class="cake-static-fallback" aria-hidden="true">🎂</div>
         <div class="hero-3d-caption">Interactive 3D Cake &bull; Rotate to Blow Out Candles</div>
       </div>
     </section>
 
     <!-- 2. UP NEXT: COUNTDOWN HERO CARD -->
-    <section class="section-shell" aria-labelledby="countdown-heading" style="padding-top: 1rem;">
+    <section class="section-shell birthday-countdown-section" aria-labelledby="countdown-heading">
       <div class="countdown-glow-card" data-next-birthday>
         <!-- Populated dynamically with upcoming birthday countdown digits -->
       </div>

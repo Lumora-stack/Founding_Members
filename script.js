@@ -319,6 +319,9 @@
   // 7. THREE.JS 3D HERO GLOWING ORB
   // ==========================================================================
   const orbCanvas = $("#hero-orb-canvas");
+  if (orbCanvas && (prefersReducedMotion || typeof window.THREE === "undefined")) {
+    orbCanvas.parentElement?.classList.add("is-static");
+  }
   if (orbCanvas && typeof window.THREE !== "undefined" && !prefersReducedMotion) {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
@@ -815,6 +818,9 @@
   // 13. BIRTHDAYS PAGE: 3D CAKE, ALL MEMBERS & ANTIGRAVITY WISH WALL
   // ==========================================================================
   const cakeCanvas = $("#cake-3d-canvas");
+  if (cakeCanvas && (prefersReducedMotion || typeof window.THREE === "undefined")) {
+    cakeCanvas.parentElement?.classList.add("is-static");
+  }
   if (cakeCanvas && typeof window.THREE !== "undefined" && !prefersReducedMotion) {
     const cScene = new THREE.Scene();
     const cCam = new THREE.PerspectiveCamera(45, 480 / 380, 0.1, 1000);
