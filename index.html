@@ -238,10 +238,16 @@
         <p class="section-subtitle">Drag or swipe horizontally to spin the circular gallery.</p>
       </div>
 
-      <div class="gallery-stage">
+      <div class="gallery-stage" id="galleryStage">
         <div class="gallery-carousel" id="galleryCarousel">
           <!-- Populated dynamically with 3D gang cards -->
         </div>
+      </div>
+
+      <div class="gallery-controls">
+        <button class="gallery-nav-btn" id="galleryPrevBtn" type="button" aria-label="Previous member">‹ Prev</button>
+        <button class="gallery-nav-btn active" id="galleryPlayBtn" type="button" aria-label="Toggle auto spin">Auto Spin ⏸</button>
+        <button class="gallery-nav-btn" id="galleryNextBtn" type="button" aria-label="Next member">Next ›</button>
       </div>
     </section>
 

@@ -62,14 +62,6 @@
     }
   }
 
-  function saveStoredExtraMember(newMember) {
-    try {
-      const current = getStoredExtraMembers();
-      current.push(newMember);
-      localStorage.setItem(EXTRA_MEMBERS_KEY, JSON.stringify(current));
-    } catch (_) {}
-  }
-
   function getAllCrew() {
     const founders = data.members || [];
     const baseExtended = data.extendedMembers || [];
@@ -128,6 +120,7 @@
   // ==========================================================================
 
   // Click Spark Particle System
+  const sparkCanvas = $("#clickSparkCanvas");
   if (sparkCanvas) {
     const ctx = sparkCanvas.getContext("2d");
     let sparks = [];
@@ -465,7 +458,7 @@
           obs.unobserve(elem);
         }
       });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.1, rootMargin: "0px 0px 50px 0px" });
 
     countUpElements.forEach((el) => countObserver.observe(el));
   }
@@ -604,11 +597,13 @@
     });
   }
 
-  // 3D Circular Dome Gallery (index.html)
+  // 3D Circular Dome Gallery (index.html) — with auto-spin, touch/drag, and nav buttons
   const carousel = $("#galleryCarousel");
   if (carousel && data.members) {
     const total = data.members.length;
-    const radius = Math.min(window.innerWidth * 0.42, 380);
+    const isMobile = window.innerWidth < 768;
+    const radius = isMobile ? Math.min(window.innerWidth * 0.35, 200) : Math.min(window.innerWidth * 0.42, 380);
+    const stepAngle = 360 / total;
 
     data.members.forEach((member, i) => {
       const angle = (i / total) * 360;
@@ -634,21 +629,95 @@
     let currentAngle = 0;
     let isDragging = false;
     let startX = 0;
+    let velocity = 0;
+    let autoSpinning = !prefersReducedMotion;
+    let lastTime = performance.now();
+    const playBtn = $("#galleryPlayBtn");
 
-    window.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("#galleryCarousel")) {
+    // Auto-spin animation
+    function autoSpin(now) {
+      if (autoSpinning && !isDragging) {
+        const dt = now - lastTime;
+        currentAngle += dt * 0.012; // gentle rotation
+        carousel.style.transform = `rotateY(${currentAngle}deg)`;
+      }
+      lastTime = now;
+
+      // Apply momentum when not dragging and not auto-spinning
+      if (!isDragging && !autoSpinning && Math.abs(velocity) > 0.05) {
+        currentAngle += velocity;
+        velocity *= 0.95; // friction
+        carousel.style.transform = `rotateY(${currentAngle}deg)`;
+      }
+
+      requestAnimationFrame(autoSpin);
+    }
+    requestAnimationFrame(autoSpin);
+
+    // Drag/Touch support
+    const galleryStage = $("#galleryStage") || carousel.parentElement;
+    function onPointerDown(e) {
+      if (e.target.closest("#galleryCarousel") || e.target.closest(".gallery-stage")) {
         isDragging = true;
-        startX = e.clientX;
+        autoSpinning = false;
+        startX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+        velocity = 0;
+        if (playBtn) {
+          playBtn.textContent = "Auto Spin ▶";
+          playBtn.classList.remove("active");
+        }
+      }
+    }
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      e.preventDefault();
+      const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+      const dx = clientX - startX;
+      startX = clientX;
+      velocity = dx * 0.4;
+      currentAngle += velocity;
+      carousel.style.transform = `rotateY(${currentAngle}deg)`;
+    }
+    function onPointerUp() { isDragging = false; }
+
+    // Mouse events
+    galleryStage.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+
+    // Nav buttons
+    const prevBtn = $("#galleryPrevBtn");
+    const nextBtn = $("#galleryNextBtn");
+    if (playBtn) {
+      playBtn.textContent = autoSpinning ? "Auto Spin ⏸" : "Auto Spin ▶";
+      playBtn.classList.toggle("active", autoSpinning);
+    }
+
+    prevBtn?.addEventListener("click", () => {
+      autoSpinning = false;
+      velocity = 0;
+      currentAngle -= stepAngle;
+      carousel.style.transform = `rotateY(${currentAngle}deg)`;
+      if (playBtn) {
+        playBtn.textContent = "Auto Spin ▶";
+        playBtn.classList.remove("active");
       }
     });
-    window.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - startX;
-      startX = e.clientX;
-      currentAngle += dx * 0.35;
+    nextBtn?.addEventListener("click", () => {
+      autoSpinning = false;
+      velocity = 0;
+      currentAngle += stepAngle;
       carousel.style.transform = `rotateY(${currentAngle}deg)`;
+      if (playBtn) {
+        playBtn.textContent = "Auto Spin ▶";
+        playBtn.classList.remove("active");
+      }
     });
-    window.addEventListener("pointerup", () => { isDragging = false; });
+    playBtn?.addEventListener("click", () => {
+      autoSpinning = !autoSpinning;
+      playBtn.textContent = autoSpinning ? "Auto Spin ⏸" : "Auto Spin ▶";
+      playBtn.classList.toggle("active", autoSpinning);
+    });
   }
 
   // Member Modal Logic (Displays real name everywhere)
@@ -691,10 +760,6 @@
   const foundersGrid = $("#foundersGrid");
   const extendedGrid = $("#extendedGrid");
   const totalMembersCount = $("#totalMembersCount");
-  const addMemberModal = $("#addMemberModal");
-  const openAddMemberBtn = $("#openAddMemberBtn");
-  const addModalCloseBtn = $("#addModalCloseBtn");
-  const addMemberForm = $("#addMemberForm");
 
   function renderMembersPage() {
     if (!foundersGrid && !extendedGrid) return;
@@ -744,49 +809,6 @@
         if (eSection) eSection.style.display = "block";
       }
     });
-  });
-
-  // Add Member Modal handlers
-  openAddMemberBtn?.addEventListener("click", () => addMemberModal?.showModal());
-  addModalCloseBtn?.addEventListener("click", () => addMemberModal?.close());
-  addMemberModal?.addEventListener("click", (e) => {
-    if (e.target === addMemberModal) addMemberModal.close();
-  });
-
-  addMemberForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = $("#newMemberName")?.value.trim();
-    const about = $("#newMemberAbout")?.value.trim();
-    const birthday = $("#newMemberBday")?.value;
-    const color = $("#newMemberColor")?.value || "coral";
-
-    if (!name || !about || !birthday) return;
-
-    const newMember = {
-      name,
-      nickname: name,
-      photo: `images/${name.toLowerCase().replace(/\s+/g, "-")}.jpg`,
-      about,
-      birthday,
-      initials: name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase(),
-      color,
-      role: "Extended Member",
-      joined: String(new Date().getFullYear()),
-    };
-
-    saveStoredExtraMember(newMember);
-    addMemberModal?.close();
-    addMemberForm.reset();
-    renderMembersPage();
-
-    if (typeof window.confetti !== "undefined") {
-      window.confetti({
-        particleCount: 80,
-        spread: 80,
-        origin: { y: 0.6 },
-        colors: ["#a855f7", "#ec4899", "#06b6d4"],
-      });
-    }
   });
 
   // ==========================================================================
@@ -998,133 +1020,5 @@
     });
     monthSelect.addEventListener("change", () => renderBirthdayCalendar(monthSelect.value));
   }
-
-  // ==========================================================================
-  // 14. ANTIGRAVITY ZERO-GRAVITY WISH WALL (ALL REAL NAMES)
-  // ==========================================================================
-  const bubbleField = $("#bubbleField");
-  const wishForm = $("[data-wish-form]");
-  const wishMemberSelect = $("[data-wish-member]");
-  const wishStatus = $("[data-wish-status]");
-  const WISHES_STORAGE_KEY = "gang-wishes";
-
-  function readStoredWishes() {
-    try {
-      const raw = localStorage.getItem(WISHES_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function saveStoredWishes(wishes) {
-    try {
-      localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(wishes));
-    } catch (_) {}
-  }
-
-  if (wishMemberSelect && allMembersList.length) {
-    wishMemberSelect.replaceChildren();
-    allMembersList.forEach((m, idx) => {
-      const opt = document.createElement("option");
-      opt.value = String(idx);
-      opt.textContent = m.name;
-      wishMemberSelect.append(opt);
-    });
-  }
-
-  let bubbles = [];
-  function renderAntigravityBubbles() {
-    if (!bubbleField) return;
-    bubbleField.replaceChildren();
-    bubbles = [];
-
-    const wishes = readStoredWishes();
-    const defaultWishes = [
-      { memberId: "0", message: "Keep bringing the main character energy! ✨" },
-      { memberId: "1", message: "Never change, biggest heart of the gang! 💖" },
-      { memberId: "2", message: "More laughter, more plans that start late! 🚀" },
-      { memberId: "3", message: "Always ready with the best one-liners! 🍿" },
-    ];
-    const displayList = wishes.length ? wishes : defaultWishes;
-
-    const rect = bubbleField.getBoundingClientRect();
-    const width = Math.max(rect.width, 320);
-    const height = Math.max(rect.height, 420);
-
-    displayList.forEach((w) => {
-      const member = allMembersList[parseInt(w.memberId, 10)] || allMembersList[0];
-      const el = document.createElement("div");
-      el.className = "floating-bubble";
-      el.innerHTML = `<strong>${member.name}:</strong> "${w.message}"`;
-      bubbleField.append(el);
-
-      bubbles.push({
-        el,
-        x: 20 + Math.random() * (width - 240),
-        y: 20 + Math.random() * (height - 80),
-        vx: (Math.random() - 0.5) * 0.8,
-        vy: (Math.random() - 0.5) * 0.8,
-      });
-    });
-  }
-
-  renderAntigravityBubbles();
-
-  if (bubbleField && !prefersReducedMotion) {
-    function animateBubbles() {
-      const rect = bubbleField.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
-
-      bubbles.forEach((b) => {
-        b.x += b.vx;
-        b.y += b.vy;
-
-        const bRect = b.el.getBoundingClientRect();
-        if (b.x <= 10 || b.x + bRect.width >= w - 10) b.vx *= -1;
-        if (b.y <= 10 || b.y + bRect.height >= h - 10) b.vy *= -1;
-
-        b.el.style.transform = `translate(${b.x}px, ${b.y}px)`;
-      });
-      requestAnimationFrame(animateBubbles);
-    }
-    requestAnimationFrame(animateBubbles);
-  }
-
-  wishForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = $("#wish-message");
-    const select = $("#wish-member");
-    if (!input || !select) return;
-
-    const message = input.value.trim();
-    if (!message) return;
-
-    const wishes = readStoredWishes();
-    wishes.unshift({
-      memberId: select.value,
-      message,
-      createdAt: new Date().toISOString(),
-    });
-    saveStoredWishes(wishes);
-
-    input.value = "";
-    if (wishStatus) {
-      wishStatus.textContent = "Your wish is floating forever on the wall! 💌";
-      setTimeout(() => { wishStatus.textContent = ""; }, 4000);
-    }
-
-    renderAntigravityBubbles();
-
-    if (typeof window.confetti !== "undefined") {
-      window.confetti({
-        particleCount: 75,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ["#ec4899", "#a855f7", "#06b6d4", "#fbbf24"],
-      });
-    }
-  });
 
 })();

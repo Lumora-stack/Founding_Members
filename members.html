@@ -84,7 +84,7 @@
         Eight original architects who started the group chat, joined by extra legendary friends who expanded the chaos.
       </p>
 
-      <!-- FILTER TABS & ADD MEMBER BUTTON -->
+      <!-- FILTER TABS -->
       <div style="display: flex; justify-content: center; align-items: center; gap: 0.85rem; flex-wrap: wrap; margin-bottom: 3.5rem;">
         <button class="star-border-btn filter-btn active magnet-target" type="button" data-filter="all">
           <span class="star-border-btn-inner" style="padding: 0.6rem 1.4rem;">
@@ -99,11 +99,6 @@
         <button class="star-border-btn filter-btn magnet-target" type="button" data-filter="extended">
           <span class="star-border-btn-inner" style="padding: 0.6rem 1.4rem; background: rgba(22, 32, 60, 0.7);">
             <span>🚀 Extended Crew</span>
-          </span>
-        </button>
-        <button class="star-border-btn magnet-target" type="button" id="openAddMemberBtn">
-          <span class="star-border-btn-inner" style="background: linear-gradient(135deg, #a855f7, #ec4899); border: none;">
-            <span>+ Add Extra Member</span>
           </span>
         </button>
       </div>
@@ -139,53 +134,6 @@
       </div>
     </section>
   </main>
-
-  <!-- MODAL: ADD EXTRA MEMBER -->
-  <dialog class="member-dialog" id="addMemberModal" aria-labelledby="addModalTitle">
-    <div style="padding: 2rem; position: relative;">
-      <button class="modal-close" type="button" id="addModalCloseBtn" aria-label="Close modal">&times;</button>
-      <p class="eyebrow" style="margin-bottom: 0.5rem; color: var(--neon-cyan);">NEW ADDITION</p>
-      <h2 id="addModalTitle" style="font-family: var(--font-display); font-size: 1.8rem; color: #ffffff; margin-bottom: 1.5rem;">
-        Add An Extra Member
-      </h2>
-      <form id="addMemberForm">
-        <div class="form-group">
-          <label for="newMemberName">Full Name</label>
-          <input type="text" id="newMemberName" class="form-input" placeholder="e.g. Karthik S" required />
-        </div>
-        <div class="form-group">
-          <label for="newMemberAbout">About / Vibe</label>
-          <input type="text" id="newMemberAbout" class="form-input" placeholder="e.g. Master of late-night chai runs and impromptu trip plans." required />
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-          <div class="form-group">
-            <label for="newMemberBday">Birthday (YYYY-MM-DD)</label>
-            <input type="date" id="newMemberBday" class="form-input" required />
-          </div>
-          <div class="form-group">
-            <label for="newMemberColor">Avatar Accent Color</label>
-            <select id="newMemberColor" class="form-input">
-              <option value="coral">Coral / Orange</option>
-              <option value="lilac">Lilac / Purple</option>
-              <option value="cyan">Cyan / Teal</option>
-              <option value="pink">Hot Pink</option>
-              <option value="yellow">Warm Yellow</option>
-              <option value="mint">Mint Green</option>
-              <option value="sky">Sky Blue</option>
-            </select>
-          </div>
-        </div>
-        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
-          <button class="star-border-btn magnet-target" type="submit">
-            <span class="star-border-btn-inner" style="background: linear-gradient(135deg, #a855f7, #ec4899); border: none;">
-              <span>Welcome to the Gang</span>
-              <span aria-hidden="true">🎉</span>
-            </span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </dialog>
 
   <!-- POPUP MEMBER STORY MODAL -->
   <dialog class="member-dialog" id="memberModal" aria-labelledby="modal-real-name">

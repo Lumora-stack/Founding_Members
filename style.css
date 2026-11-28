@@ -1037,6 +1037,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.gallery-stage:active {
+  cursor: grabbing;
 }
 
 .gallery-carousel {
@@ -1044,12 +1050,7 @@ body {
   height: 280px;
   position: absolute;
   transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-  cursor: grab;
-}
-
-.gallery-carousel:active {
-  cursor: grabbing;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .gallery-card-item {
@@ -1077,6 +1078,65 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Gallery Navigation Controls */
+.gallery-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.gallery-nav-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.gallery-nav-btn:hover {
+  background: rgba(168, 85, 247, 0.15);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+  transform: translateY(-2px);
+}
+
+.gallery-nav-btn.active {
+  background: rgba(168, 85, 247, 0.2);
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+/* MOBILE: Gallery */
+@media (max-width: 768px) {
+  .gallery-stage {
+    height: 300px;
+    perspective: 800px;
+  }
+  .gallery-carousel {
+    width: 160px;
+    height: 220px;
+  }
+  .gallery-card-item {
+    width: 160px;
+    height: 220px;
+    padding: 0.6rem;
+  }
+  .gallery-card-item .photo-thumb {
+    height: 150px;
+  }
+  .gallery-controls {
+    flex-wrap: wrap;
+  }
+  .gallery-nav-btn {
+    padding: 0.45rem 1rem;
+    font-size: 0.8rem;
+  }
 }
 
 /* POPUP MODAL (EXPANDED MEMBER STORY) */
@@ -1276,83 +1336,6 @@ body {
   object-fit: cover;
 }
 
-/* ANTIGRAVITY FLOATING WISH WALL */
-.antigravity-wall-wrap {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 2.5rem;
-  margin-bottom: 3.5rem;
-  position: relative;
-  backdrop-filter: blur(20px);
-}
-
-.wish-form {
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-}
-
-.wish-input {
-  flex: 1;
-  min-width: 240px;
-  background: rgba(6, 8, 15, 0.6);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
-  padding: 0.75rem 1.25rem;
-  color: var(--text-primary);
-  outline: none;
-  font-family: var(--font-sans);
-}
-
-.wish-input:focus {
-  border-color: var(--neon-purple);
-  box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
-}
-
-.wish-select {
-  background: rgba(6, 8, 15, 0.6);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
-  padding: 0.75rem 1.25rem;
-  color: var(--text-primary);
-  outline: none;
-  font-family: var(--font-sans);
-}
-
-.antigravity-bubble-field {
-  position: relative;
-  width: 100%;
-  min-height: 440px;
-  border-radius: var(--radius-md);
-  background: rgba(6, 8, 15, 0.4);
-  border: 1px dashed rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-
-.floating-bubble {
-  position: absolute;
-  padding: 0.85rem 1.25rem;
-  background: rgba(14, 20, 38, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-full);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  color: var(--text-primary);
-  font-size: 0.875rem;
-  white-space: nowrap;
-  user-select: none;
-  cursor: grab;
-  backdrop-filter: blur(12px);
-  transition: transform 0.1s linear, box-shadow 0.2s ease;
-}
-
-.floating-bubble:hover {
-  border-color: var(--neon-cyan);
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
-  z-index: 10;
-}
-
 /* ==========================================================================
    8. FOOTER — TEXTPRESSURE & AMBIENT RIBBONS
    ========================================================================== */
@@ -1419,6 +1402,54 @@ body {
   background: rgba(255, 255, 255, 0.15);
   transform: translateY(-4px);
   box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+/* ==========================================================================
+   COMPREHENSIVE MOBILE RESPONSIVE FIXES (360px to 768px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(1.6rem, 8vw, 2.4rem) !important;
+  }
+  .section-title {
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+  }
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .spotlight-card {
+    padding: 1rem;
+  }
+  .stat-number {
+    font-size: 1.8rem;
+  }
+  .member-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .tilted-member-card {
+    padding: 0.6rem;
+  }
+  .footer-huge-name {
+    font-size: clamp(1.8rem, 10vw, 3rem);
+  }
+  .intro-text-box p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .quote-text {
+    font-size: 1rem !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .member-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* REDUCED MOTION PREFERENCE */
