@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06080f">
+  <meta name="description" content="Birthday countdowns, dates, wishes and interactive 3D celebrations for the Group Name Loading gang.">
+  <title>Birthday Central — Group Name Loading</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Three.js for 3D Birthday Cake, Canvas Confetti & Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top" class="birthday-page has-custom-cursor">
+
+  <!-- FILM GRAIN NOISE OVERLAY -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- CLICK SPARK CANVAS -->
+  <canvas class="click-spark-canvas" id="clickSparkCanvas" aria-hidden="true"></canvas>
+
+  <!-- CUSTOM BLOB CURSOR (DESKTOP) -->
+  <div class="blob-cursor" id="blobCursor" aria-hidden="true"></div>
+  <div class="blob-cursor-dot" id="blobCursorDot" aria-hidden="true"></div>
+
+  <!-- AMBIENT AURORA BACKGROUND CANVAS -->
+  <canvas class="aurora-bg-canvas" id="auroraCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-3" aria-hidden="true"></div>
+
+  <!-- FLOATING PILL NAVBAR -->
+  <header class="site-header">
+    <div class="floating-nav">
+      <a class="brand" href="index.html" aria-label="Group Name Loading Home">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        <span data-group-name>Group Name Loading</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <div class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></div>
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="members.html">Founders & Crew</a>
+        <a class="nav-link active" href="birthdays.html" aria-current="page">Birthdays <span aria-hidden="true">🎂</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuOpenBtn" type="button" aria-label="Open mobile navigation">
+          <span>☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STAGGERED MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button class="mobile-drawer-close" id="mobileMenuCloseBtn" type="button" aria-label="Close navigation">&times;</button>
+    <a class="mobile-nav-link" href="index.html">Home</a>
+    <a class="mobile-nav-link" href="members.html">Founders & Crew</a>
+    <a class="mobile-nav-link" href="birthdays.html">Birthdays 🎂</a>
+  </div>
+
+  <main>
+    <!-- 1. BIRTHDAY HERO WITH 3D CAKE -->
+    <section class="section-shell birthday-hero-card" style="padding-top: calc(var(--nav-height) + 3rem);">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span> CAKE PROTOCOL ACTIVATED
+      </div>
+      <h1 class="hero-title shiny-gradient-text" style="font-size: clamp(2.5rem, 6vw, 4.2rem); margin-bottom: 0.5rem;">
+        Birthday Central 🎂
+      </h1>
+      <p style="font-size: 1.15rem; color: var(--text-muted); max-width: 540px; margin: 0 auto 2.5rem;">
+        Eight excuses to eat cake. Zero reasons to forget.
+      </p>
+
+      <!-- 3D FLOATING CAKE & BALLOONS CANVAS -->
+      <div class="cake-3d-wrap">
+        <canvas id="cake-3d-canvas" aria-hidden="true"></canvas>
+        <div class="hero-3d-caption">Interactive 3D Cake &bull; Rotate to Blow Out Candles</div>
+      </div>
+    </section>
+
+    <!-- 2. UP NEXT: COUNTDOWN HERO CARD -->
+    <section class="section-shell" aria-labelledby="countdown-heading" style="padding-top: 1rem;">
+      <div class="countdown-glow-card" data-next-birthday>
+        <!-- Populated dynamically with upcoming birthday countdown digits -->
+      </div>
+    </section>
+
+    <!-- 3. MAGIC BENTO BIRTHDAY CALENDAR -->
+    <section class="section-shell" aria-labelledby="calendar-heading">
+      <div class="section-heading-center" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; text-align: left; margin-bottom: 2rem;">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YEARLY TIMELINE</p>
+          <h2 class="section-title" id="calendar-heading">The Birthday <span class="shiny-gradient-text">Calendar</span></h2>
+          <p class="section-subtitle">Mark your calendars. Group chat alerts will be loud.</p>
+        </div>
+
+        <div style="margin-top: 1rem;">
+          <select class="wish-select" data-month-filter aria-label="Filter birthdays by month">
+            <option value="all">All Months</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="monthHighlightText" data-month-highlight style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--neon-cyan); margin-bottom: 1.5rem;"></p>
+
+      <div class="magic-bento-grid" data-birthday-list>
+        <!-- Populated dynamically with bento birthday cards -->
+      </div>
+    </section>
+
+    <!-- 4. ANTIGRAVITY FLOATING WISH WALL -->
+    <section class="section-shell" aria-labelledby="wish-heading">
+      <div class="antigravity-wall-wrap">
+        <div class="section-heading-center" style="margin-bottom: 2rem;">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> ZERO GRAVITY WISHES</p>
+          <h2 class="section-title" id="wish-heading">The Wish <span class="shiny-gradient-text">Wall</span></h2>
+          <p class="section-subtitle">Leave a message for your besties. Wishes float forever in zero gravity.</p>
+        </div>
+
+        <!-- POST WISH FORM -->
+        <form class="wish-form" data-wish-form>
+          <select class="wish-select" id="wish-member" name="member" required data-wish-member aria-label="Select gang member">
+            <!-- Populated dynamically -->
+          </select>
+          <input class="wish-input" id="wish-message" name="message" maxlength="240" placeholder="Type a sweet, roasted, or legendary birthday wish..." required autocomplete="off" />
+          <button class="star-border-btn magnet-target" type="submit">
+            <span class="star-border-btn-inner">
+              <span>Post Wish</span>
+              <span aria-hidden="true">💌</span>
+            </span>
+          </button>
+        </form>
+
+        <p class="form-status" id="wishStatus" role="status" data-wish-status style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--neon-green); margin-bottom: 1.5rem; min-height: 1.5em;"></p>
+
+        <!-- ZERO-GRAVITY INTERACTIVE FLOATING BUBBLES FIELD -->
+        <div class="antigravity-bubble-field" id="bubbleField" aria-label="Floating wishes area">
+          <!-- Populated dynamically with floating physics bubbles -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-huge-name" data-group-name>Group Name Loading</div>
+    <p class="footer-love">Made with <span>❤️</span> for the gang &bull; Forever & Always</p>
+    <div>
+      <a href="#top" class="back-to-top-btn magnet-target" aria-label="Back to top">↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>

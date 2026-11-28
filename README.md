@@ -1,123 +1,92 @@
-# ⚡ Stock Signal App & Nifty Market Scanner
+# ⚡ Group Name Loading — The Gang Website (React Bits & Three.js WOW Edition)
 
-A modern, high-performance web application and market scanning engine for Indian equities (NSE/BSE) and US stocks. It computes real-time technical indicators (EMA 20/50, RSI 14, MACD 12/26/9, ATR 14), generates automated **BUY / SELL / HOLD** signals, features an automated daily market scanner across Nifty 50 constituents, and provides a **100% private, browser-based portfolio & trailing stop-loss tracker**.
-
----
-
-## 🚀 Key Features
-
-### 1. Market Scanner (Nifty 50)
-- **Batch Processing**: Scans index constituents using `yfinance` in batches with retries and rate-limit safeguards.
-- **Strength Scoring (0–100)**: Quantitative scoring reflecting trend alignment, RSI momentum sweet-spots, and MACD divergence.
-- **One-Line Plain Explanations**: Generates natural-language reasoning for every stock's signal (e.g. *"EMA20 crossed above EMA50, RSI 61.7, MACD bullish"*).
-- **Automated Daily GitHub Action**: Scans the market weekdays at 11:00 UTC (post-market close at 3:30 PM IST), commits updated `results.json` back to the repository, and triggers automated Vercel redeployment.
-- **Easily Extensible**: Add more symbols to `scanner/symbols.csv` (e.g. from [Nifty Indices](https://www.niftyindices.com/indices/equity/broad-based-indices/nifty-50)).
-
-### 2. My Holdings & Exit Suggestions (100% Private)
-- **Local Storage Only**: Portfolio holdings are stored **exclusively in your browser's `localStorage`** (key `holdings`). No broker API keys, no server-side database, no accounts, and no data tracking.
-- **Automated Exit Rules**:
-  - **SELL**: Triggered if the technical signal turns SELL, or current price closes below the **trailing stop** (highest close minus $2 \times \text{ATR}$), or P&L falls below the **-8% stop-loss limit**.
-  - **BOOK PROFIT**: Suggested when P&L reaches **+15%** and RSI reaches overbought (**> 70**).
-  - **HOLD**: When trend remains positive and stop-loss levels are unbreached.
-- **Configurable Thresholds**: Stop loss, profit target, and ATR multiplier are defined in a clean configuration object in `scanner.html`.
-- **Export & Import**: Full JSON backup and restore capabilities for your portfolio.
-
-### 3. Interactive Plotly.js Visualizations
-- 3-panel synchronized candlestick chart with EMA 20 & 50 overlays, green up-triangles (`▲`) for BUY, red down-triangles (`▼`) for SELL.
-- Synchronized RSI subplot with 30/70 reference bands.
-- MACD line, signal line, and color-coded histogram bars.
-- Clicking any stock row in the scanner opens the interactive technical chart in a modal.
+A high-performance, mobile-responsive friendship website for **Group Name Loading** upgraded with dark neon visuals, glassmorphism, **React Bits (reactbits.dev)** component effects, and **Three.js** interactive 3D elements.
 
 ---
 
-## 📁 Project Structure
+## 🌟 Visual Upgrades & React Bits Components
 
-```text
-Indicator_App/
-├── .github/
-│   └── workflows/
-│       └── scan.yml        # Daily GitHub Action workflow (weekdays at 11:00 UTC)
-├── api/
-│   └── index.py            # FastAPI backend (indicators, signals, backtest, /api endpoints)
-├── public/
-│   ├── scanner.html        # Main Market Scanner & Holdings Tracker dashboard
-│   ├── index.html          # Single Stock Deep-Dive Candlestick view
-│   └── results.json        # Output of the market scanner
-├── scanner/
-│   ├── scan.py             # Batch scanner script
-│   └── symbols.csv         # Nifty 50 constituents list
-├── requirements.txt        # Pinned lightweight dependencies
-├── vercel.json             # Vercel serverless routing configuration
-├── .gitignore              # Ignores venv, caches, and environment files
-└── README.md               # Documentation and guides
-```
+Every section has been enhanced with hardware-accelerated animations, staying smooth at 60fps with full support for mobile devices and `prefers-reduced-motion`:
+
+| React Bits / 3D Component | Section | Description |
+| :--- | :--- | :--- |
+| **BlobCursor** | Global (Desktop) | Fluid neon cursor with smooth spring trailing physics following mouse movement. |
+| **ClickSpark** | Global | Interactive canvas spark explosion blasting colorful neon particles on every click. |
+| **Noise (Film Grain)** | Global | Cinematic, low-opacity organic noise overlay for a tactile, ultra-premium dark texture. |
+| **Lenis Smooth Scroll** | Global | Inertial 60fps butter-smooth scrolling across the entire page. |
+| **DecryptedText & Progress Counter** | Global (Intro Loader) | Cyberpunk text decryption scramble with real-time percentage counter (`0%` → `100%`) before smooth veil reveal. |
+| **PillNav / Dock** | Navigation | Floating glassmorphism dock with glowing active pill indicator and responsive mobile **StaggeredMenu** slide drawer. |
+| **Aurora / Galaxy Canvas** | Hero Background | Flowing WebGL / canvas plasma ribbons undulate with neon purple, cyan, and magenta gradients. |
+| **SplitText + ShinyText** | Hero Title | Shimmering neon gradient animation sweeping across the gang name heading. |
+| **RotatingText** | Hero Tagline | 3D flip animation cycling through *"Friends"*, *"Chaos"*, *"Memories"*, *"Forever"*. |
+| **Three.js 3D Glowing Orb** | Hero (3D Element) | Procedural 3D glowing wireframe icosahedron with iridescent inner core and dynamic cursor parallax. |
+| **Magnet** | Buttons & CTAs | Magnetic attraction pulling buttons towards the cursor on hover. |
+| **StarBorder** | Cards & Buttons | Conic-gradient rotating neon light beams circling buttons and cards. |
+| **BlurText / ScrollReveal** | About Section | Paragraphs unblur and fade smoothly into focus as they enter viewport. |
+| **TrueFocus** | About Section | Neon highlights and micro-interactions on friendship focus keywords. |
+| **SpotlightCard / GlareHover** | About Stats Strip | Mouse-tracking dynamic radial light beam following the cursor inside cards. |
+| **CountUp** | About Stats Strip | Viewport-triggered animated number counters (`0` → `8`, `0` → `1000+`). |
+| **LogoLoop / Infinite Marquee** | Divider | Seamless infinite marquee ticker of friendship words (*"Laughs • Trips • Memories • Chaos • Loyalty • Inside Jokes • Forever"*). |
+| **TextType** | Quotes Section | Typewriter and blur transition between friendship quotes with celebration spark bursts. |
+| **TiltedCard** | Meet the Gang | 3D perspective tilt on cursor hover with specular glare reflection overlay. |
+| **DomeGallery / Circular 3D Ring** | Gang Showcase | Cylindrical 3D photo carousel with mouse drag and touch swipe momentum rotation! |
+| **Three.js 3D Floating Cake** | Birthdays Page | Interactive 3D multi-tiered birthday cake with flickering candles and floating balloons. |
+| **Particles** | Birthdays Page | Ambient festive particle constellation background. |
+| **Confetti Blast** | Birthdays Page | Dynamic confetti explosion on celebrations and when posting wishes. |
+| **Counter (Flip Digits)** | Next Birthday | Real-time countdown timer tracking days, hours, minutes, and seconds to the next celebration. |
+| **MagicBento** | Birthday Calendar | Glassmorphism bento cards with days-remaining countdowns and month filters. |
+| **Antigravity (Zero Gravity)** | The Wish Wall | Interactive physics bubbles that float continuously and repel the cursor in zero gravity! |
+| **Founders & Crew Showcase** | Founders Page (`members.html`) | Dedicated view separating the **8 Original Founders** (#1 to #8) and **The Extended Crew**, with filter tabs and dynamic "+ Add Extra Member" modal. |
+| **TextPressure** | Footer | Interactive elastic gang name with ambient glow ribbons. |
 
 ---
 
-## 🛠️ Local Development
+## 🛠️ How to Run Locally
 
-### 1. Setup Virtual Environment
+You can run this project locally in seconds with **zero build step**:
 
+### Option 1: Direct in Browser
+Double-click `index.html` (or `birthdays.html`) to open directly in any modern browser.
+
+### Option 2: Local HTTP Server (Recommended)
+Using Python (already installed on most systems):
 ```bash
-# Clone the repository
-git clone https://github.com/Lumora-stack/Indicator_App.git
-cd Indicator_App
-
-# Create and activate virtual environment
-python -m venv venv
-# On Windows (PowerShell):
-.\venv\Scripts\Activate.ps1
-# On macOS / Linux:
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
+python -m http.server 3000
 ```
-
-### 2. Run Market Scanner Locally
-
+Or using Node.js:
 ```bash
-python scanner/scan.py
+npx serve .
 ```
-This downloads Nifty 50 constituents, runs indicator calculations, and generates `public/results.json`.
-
-### 3. Run Web Server
-
-```bash
-uvicorn api.index:app --reload --port 8000
-```
-
-Open your browser at:
-- **Market Scanner & Holdings**: `http://localhost:8000/scanner.html` (or `http://localhost:8000/`)
-- **Single Stock View**: `http://localhost:8000/index.html`
-- **Health Check**: `http://localhost:8000/api/health`
-- **Signal API**: `http://localhost:8000/api/signal?ticker=TCS.NS`
+Then open `http://localhost:3000` in your browser.
 
 ---
 
-## ⚙️ Enabling GitHub Actions Daily Scan
+## 🚀 How to Deploy
 
-To allow the daily scanner workflow to commit `results.json` back to your GitHub repository:
+### Deploy to Netlify
+1. Go to **[app.netlify.com](https://app.netlify.com)**.
+2. Drag and drop this folder directly into the **Manual Deploy** drop zone.
+3. No build command or publish directory required! It deploys in under 5 seconds.
 
-1. Open your repository on GitHub: `https://github.com/Lumora-stack/Indicator_App`
-2. Go to **Settings** > **Actions** > **General**.
-3. Scroll down to **Workflow permissions**.
-4. Select **Read and write permissions** and check **Allow GitHub Actions to create and approve pull requests**.
-5. Click **Save**.
-6. Go to the **Actions** tab on GitHub, click **Daily Market Scanner**, and click **Run workflow** to perform the initial scan!
-
----
-
-## 🌐 Deploying to Vercel
-
-Run from your terminal:
-```bash
-vercel --prod
-```
-Vercel automatically detects the Python runtime from `api/index.py` and serves static files from `public/`.
+### Deploy to Vercel
+1. Go to **[vercel.com/new](https://vercel.com/new)**.
+2. Import this repository (or run `vercel --prod` in this folder).
+3. Framework Preset: **Other**
+4. Root Directory: `./`
+5. Click **Deploy**.
 
 ---
 
-## ⚠️ Disclaimer
+## 📁 Personalize & Data Integrity
 
-*This application is for educational and informational purposes only. It is not financial or investment advice. Always conduct your own independent research before making investment decisions.*
+- The data file [`data.js`](./data.js) (and [`src/data/data.js`](./src/data/data.js)) contains all gang members, photo paths, descriptions, birthdays, and quotes.
+- Photos can be dropped into [`images/`](./images) with filenames matching `data.js` (e.g. `images/gilbert.jpg`). Until photos are added, high-contrast colorful initials avatars are displayed automatically!
+- Wishes on the Wish Wall are saved **100% privately in the user's browser `localStorage`** (`gang-wishes`).
+
+---
+
+## 📱 Mobile Responsiveness & Performance
+
+- **Tested on mobile viewports**: 360px, 375px, 390px, 412px, 430px up to 4K ultra-wide screens.
+- **Hardware accelerated**: Uses CSS 3D transforms (`transform-style: preserve-3d`), WebGL, and Canvas for consistent 60fps.
+- **Reduced motion support**: Heavy canvas animations and transitions are automatically disabled when `prefers-reduced-motion` is active.

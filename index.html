@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06080f">
+  <meta name="description" content="Meet the crew behind Group Name Loading: eight besties, unlimited memories, zero plans on time.">
+  <title>Group Name Loading — The Gang</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Three.js for 3D Orb & Canvas Confetti & Lenis for Smooth Scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top" class="has-custom-cursor">
+
+  <!-- FILM GRAIN NOISE OVERLAY -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- CLICK SPARK CANVAS -->
+  <canvas class="click-spark-canvas" id="clickSparkCanvas" aria-hidden="true"></canvas>
+
+  <!-- CUSTOM BLOB CURSOR (DESKTOP) -->
+  <div class="blob-cursor" id="blobCursor" aria-hidden="true"></div>
+  <div class="blob-cursor-dot" id="blobCursorDot" aria-hidden="true"></div>
+
+  <!-- INTRO LOADER (DECRYPTED TEXT & PROGRESS COUNTER) -->
+  <div class="intro-loader" id="introLoader" aria-label="Loading site">
+    <div class="intro-loader-content">
+      <div class="intro-glitch-text" id="introDecryptText">GROUP NAME LOADING...</div>
+      <div class="intro-progress-bar">
+        <div class="intro-progress-fill" id="introProgressFill"></div>
+      </div>
+      <div class="intro-counter" id="introCounter">0%</div>
+    </div>
+  </div>
+
+  <!-- AMBIENT AURORA BACKGROUND CANVAS -->
+  <canvas class="aurora-bg-canvas" id="auroraCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-3" aria-hidden="true"></div>
+
+  <!-- FLOATING PILL NAVBAR -->
+  <header class="site-header">
+    <div class="floating-nav">
+      <a class="brand" href="index.html" aria-label="Group Name Loading Home">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        <span data-group-name>Group Name Loading</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <div class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></div>
+        <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="members.html">Founders & Crew</a>
+        <a class="nav-link" href="#gang">The Gang</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="birthdays.html">Birthdays <span aria-hidden="true">🎂</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuOpenBtn" type="button" aria-label="Open mobile navigation">
+          <span>☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STAGGERED MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button class="mobile-drawer-close" id="mobileMenuCloseBtn" type="button" aria-label="Close navigation">&times;</button>
+    <a class="mobile-nav-link" href="index.html">Home</a>
+    <a class="mobile-nav-link" href="members.html">Founders & Crew</a>
+    <a class="mobile-nav-link" href="#gang">The Gang</a>
+    <a class="mobile-nav-link" href="#about">About</a>
+    <a class="mobile-nav-link" href="birthdays.html">Birthdays 🎂</a>
+  </div>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span> FRIENDSHIP &bull; 100% PURE CHAOS
+        </div>
+        <h1>
+          <span class="hero-pretitle">Welcome to</span>
+          <span class="hero-title shiny-gradient-text" data-group-name>Group Name Loading</span>
+        </h1>
+        
+        <!-- ROTATING TEXT TAGLINE -->
+        <div class="hero-tagline-wrap">
+          <span>Eight besties bound by</span>
+          <span class="rotating-text-box">
+            <span class="rotating-text-word" id="rotatingWord">Friends</span>
+          </span>
+          <span style="display: block; width: 100%; font-size: 0.95em; color: var(--text-dim);" data-tagline>
+            Eight besties. One group chat. Absolutely no plans that start on time.
+          </span>
+        </div>
+
+        <!-- MAGNET + STAR BORDER CTAs -->
+        <div class="hero-cta-row">
+          <a class="star-border-btn magnet-target" href="#gang">
+            <span class="star-border-btn-inner">
+              <span>Meet the Gang</span>
+              <span aria-hidden="true">↓</span>
+            </span>
+          </a>
+          <a class="star-border-btn magnet-target" href="birthdays.html">
+            <span class="star-border-btn-inner" style="background: rgba(22, 32, 60, 0.7);">
+              <span>Birthday Central</span>
+              <span aria-hidden="true">🎉</span>
+            </span>
+          </a>
+        </div>
+
+        <div style="font-size: 0.825rem; color: var(--text-dim); display: flex; align-items: center; gap: 0.6rem;">
+          <span style="color: var(--neon-cyan);">✦</span>
+          <span>Small gang. Major main-character energy.</span>
+        </div>
+      </div>
+
+      <!-- 3D HERO ELEMENT (REACT-THREE-FIBER STYLE INTERACTIVE GLOWING ORB) -->
+      <div class="hero-3d-wrap">
+        <canvas id="hero-orb-canvas" aria-hidden="true"></canvas>
+        <div class="hero-3d-caption">Interactive 3D Core &bull; Drag & Hover</div>
+      </div>
+    </section>
+
+    <!-- 2. INFINITE MARQUEE (LOGOLOOP) -->
+    <section class="marquee-container" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item"><span>Laughs</span> <span class="marquee-sparkle">✦</span></div>
+        <div class="marquee-item"><span>Trips</span> <span class="marquee-sparkle">✷</span></div>
+        <div class="marquee-item"><span>Memories</span> <span class="marquee-sparkle">♥</span></div>
+        <div class="marquee-item"><span>Chaos</span> <span class="marquee-sparkle">★</span></div>
+        <div class="marquee-item"><span>Loyalty</span> <span class="marquee-sparkle">✦</span></div>
+        <div class="marquee-item"><span>Inside Jokes</span> <span class="marquee-sparkle">✷</span></div>
+        <div class="marquee-item"><span>Late Night Calls</span> <span class="marquee-sparkle">♥</span></div>
+        <div class="marquee-item"><span>Snack Runs</span> <span class="marquee-sparkle">★</span></div>
+        <!-- Duplicated for seamless infinite loop -->
+        <div class="marquee-item"><span>Laughs</span> <span class="marquee-sparkle">✦</span></div>
+        <div class="marquee-item"><span>Trips</span> <span class="marquee-sparkle">✷</span></div>
+        <div class="marquee-item"><span>Memories</span> <span class="marquee-sparkle">♥</span></div>
+        <div class="marquee-item"><span>Chaos</span> <span class="marquee-sparkle">★</span></div>
+        <div class="marquee-item"><span>Loyalty</span> <span class="marquee-sparkle">✦</span></div>
+        <div class="marquee-item"><span>Inside Jokes</span> <span class="marquee-sparkle">✷</span></div>
+        <div class="marquee-item"><span>Late Night Calls</span> <span class="marquee-sparkle">♥</span></div>
+        <div class="marquee-item"><span>Snack Runs</span> <span class="marquee-sparkle">★</span></div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT SECTION (BLURTEXT + SPOTLIGHT STATS) -->
+    <section class="section-shell" id="about" aria-labelledby="about-heading">
+      <div class="section-heading-center">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> ORIGIN STORY</p>
+        <h2 class="section-title" id="about-heading">A Little <span class="shiny-gradient-text">About Us</span></h2>
+        <p class="section-subtitle">How eight totally different humans became an inseparable unit.</p>
+      </div>
+
+      <!-- BLUR REVEAL PARAGRAPHS -->
+      <div class="intro-text-box" data-intro>
+        <!-- Populated dynamically with BlurText word reveals -->
+      </div>
+
+      <!-- STATS STRIP WITH SPOTLIGHT CARDS -->
+      <div class="stats-grid">
+        <div class="spotlight-card">
+          <div class="stat-number count-up" data-target="8">0</div>
+          <div class="stat-label">Official Legends</div>
+          <div class="stat-desc">Zero vacancies in this gang</div>
+        </div>
+        <div class="spotlight-card">
+          <div class="stat-number count-up" data-target="1000" data-suffix="+">0</div>
+          <div class="stat-label">Unread Voice Notes</div>
+          <div class="stat-desc">Per single weekend hangout</div>
+        </div>
+        <div class="spotlight-card">
+          <div class="stat-number count-up" data-target="0">0</div>
+          <div class="stat-label">Plans Started On Time</div>
+          <div class="stat-desc">Consistent since day one</div>
+        </div>
+        <div class="spotlight-card">
+          <div class="stat-number">∞</div >
+          <div class="stat-label">Memories & Inside Jokes</div>
+          <div class="stat-desc">Stories we'll retell forever</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QUOTES SECTION WITH STAR BORDER -->
+    <section class="section-shell" aria-labelledby="quote-heading">
+      <div class="quote-box">
+        <div class="quote-sparkle-mark" aria-hidden="true">“</div>
+        <p class="eyebrow">WORDS WE LIVE BY</p>
+        <h2 id="quote-heading" style="font-size: 1.1rem; color: var(--text-dim); margin-bottom: 1.25rem;">Random Friendship Quote</h2>
+        <blockquote class="quote-text" id="quoteText" aria-live="polite">Loading friendship wisdom...</blockquote>
+        
+        <div>
+          <button class="star-border-btn new-quote magnet-target" type="button" id="newQuoteBtn">
+            <span class="star-border-btn-inner">
+              <span>New Quote</span>
+              <span aria-hidden="true">↻</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 3D CIRCULAR DOME GALLERY -->
+    <section class="section-shell circular-gallery-wrap" aria-labelledby="gallery-heading">
+      <div class="section-heading-center">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> 3D MEMORY VAULT</p>
+        <h2 class="section-title" id="gallery-heading">The Gang <span class="shiny-gradient-text">Showcase</span></h2>
+        <p class="section-subtitle">Drag or swipe horizontally to spin the circular gallery.</p>
+      </div>
+
+      <div class="gallery-stage">
+        <div class="gallery-carousel" id="galleryCarousel">
+          <!-- Populated dynamically with 3D gang cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MEET THE GANG (3D TILTED CARDS GRID) -->
+    <section class="section-shell" id="gang" aria-labelledby="gang-heading">
+      <div class="section-heading-center">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> MEET THE CREW</p>
+        <h2 class="section-title" id="gang-heading">The Founding <span class="shiny-gradient-text">Members</span></h2>
+        <p class="section-subtitle">Hover to experience 3D tilt. Click any card to unlock the full story.</p>
+      </div>
+
+      <div class="member-grid" data-member-grid>
+        <!-- Populated dynamically with 3D tilted member cards -->
+      </div>
+    </section>
+
+    <!-- 7. BIRTHDAY TEASER CARD -->
+    <section class="section-shell" style="padding-top: 1rem;">
+      <div class="spotlight-card" style="text-align: center; padding: 3.5rem 2rem; border-color: rgba(236, 72, 153, 0.3);">
+        <div style="font-size: 3rem; margin-bottom: 1rem;" aria-hidden="true">🎂</div>
+        <p class="eyebrow" style="color: var(--neon-pink); background: rgba(236, 72, 153, 0.1);">PARTY HEADQUARTERS</p>
+        <h2 class="section-title" style="margin-bottom: 0.75rem;">Never Miss A Birthday. Ever.</h2>
+        <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem;">
+          Eight reasons to celebrate, eat cake, and post embarrassing childhood throwbacks.
+        </p>
+        <a class="star-border-btn magnet-target" href="birthdays.html">
+          <span class="star-border-btn-inner">
+            <span>Explore Birthday Central</span>
+            <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-huge-name" data-group-name>Group Name Loading</div>
+    <p class="footer-love">Made with <span>❤️</span> for the gang &bull; Forever & Always</p>
+    <div>
+      <a href="#top" class="back-to-top-btn magnet-target" aria-label="Back to top">↑</a>
+    </div>
+  </footer>
+
+  <!-- POPUP MEMBER STORY MODAL -->
+  <dialog class="member-dialog" id="memberModal" aria-labelledby="modal-nickname">
+    <div class="modal-inner">
+      <div class="modal-photo-wrap">
+        <div id="modalPhotoContainer"></div>
+      </div>
+      <div class="modal-content">
+        <button class="modal-close" type="button" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+        <p class="eyebrow" style="margin-bottom: 0.75rem;">OFFICIAL GANG DOSSIER</p>
+        <h2 id="modal-nickname" style="font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.3rem;"></h2>
+        <p id="modal-real-name" style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--neon-cyan); margin-bottom: 1.25rem;"></p>
+        <p id="modal-about" style="color: var(--text-muted); line-height: 1.8; font-size: 1.05rem;"></p>
+      </div>
+    </div>
+  </dialog>
+
+</body>
+</html>

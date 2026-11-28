@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06080f">
+  <meta name="description" content="The 8 Original Founders and Extended Members of Group Name Loading.">
+  <title>Founders & Crew — Group Name Loading</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Canvas Confetti & Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top" class="members-page has-custom-cursor">
+
+  <!-- FILM GRAIN NOISE OVERLAY -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- CLICK SPARK CANVAS -->
+  <canvas class="click-spark-canvas" id="clickSparkCanvas" aria-hidden="true"></canvas>
+
+  <!-- CUSTOM BLOB CURSOR (DESKTOP) -->
+  <div class="blob-cursor" id="blobCursor" aria-hidden="true"></div>
+  <div class="blob-cursor-dot" id="blobCursorDot" aria-hidden="true"></div>
+
+  <!-- AMBIENT AURORA CANVAS -->
+  <canvas class="aurora-bg-canvas" id="auroraCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- FLOATING PILL NAVBAR -->
+  <header class="site-header">
+    <div class="floating-nav">
+      <a class="brand" href="index.html" aria-label="Group Name Loading Home">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        <span data-group-name>Group Name Loading</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <div class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></div>
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="members.html" aria-current="page">Founders & Crew</a>
+        <a class="nav-link" href="birthdays.html">Birthdays <span aria-hidden="true">🎂</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuOpenBtn" type="button" aria-label="Open mobile navigation">
+          <span>☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STAGGERED MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button class="mobile-drawer-close" id="mobileMenuCloseBtn" type="button" aria-label="Close navigation">&times;</button>
+    <a class="mobile-nav-link" href="index.html">Home</a>
+    <a class="mobile-nav-link" href="members.html">Founders & Crew</a>
+    <a class="mobile-nav-link" href="birthdays.html">Birthdays 🎂</a>
+  </div>
+
+  <main>
+    <!-- HERO HEADER -->
+    <section class="section-shell" style="padding-top: calc(var(--nav-height) + 3.5rem); text-align: center;">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span> THE ORIGINAL FOUNDERS & EXTENDED CIRCLE
+      </div>
+      <h1 class="hero-title shiny-gradient-text" style="font-size: clamp(2.4rem, 6vw, 4.2rem); margin-bottom: 0.75rem;">
+        The Inner Circle & Beyond
+      </h1>
+      <p style="font-size: 1.15rem; color: var(--text-muted); max-width: 640px; margin: 0 auto 2.5rem;">
+        Eight original architects who started the group chat, joined by extra legendary friends who expanded the chaos.
+      </p>
+
+      <!-- FILTER TABS & ADD MEMBER BUTTON -->
+      <div style="display: flex; justify-content: center; align-items: center; gap: 0.85rem; flex-wrap: wrap; margin-bottom: 3.5rem;">
+        <button class="star-border-btn filter-btn active magnet-target" type="button" data-filter="all">
+          <span class="star-border-btn-inner" style="padding: 0.6rem 1.4rem;">
+            <span>All Members (<span id="totalMembersCount">11</span>)</span>
+          </span>
+        </button>
+        <button class="star-border-btn filter-btn magnet-target" type="button" data-filter="founders">
+          <span class="star-border-btn-inner" style="padding: 0.6rem 1.4rem; background: rgba(22, 32, 60, 0.7);">
+            <span>👑 8 Original Founders</span>
+          </span>
+        </button>
+        <button class="star-border-btn filter-btn magnet-target" type="button" data-filter="extended">
+          <span class="star-border-btn-inner" style="padding: 0.6rem 1.4rem; background: rgba(22, 32, 60, 0.7);">
+            <span>🚀 Extended Crew</span>
+          </span>
+        </button>
+        <button class="star-border-btn magnet-target" type="button" id="openAddMemberBtn">
+          <span class="star-border-btn-inner" style="background: linear-gradient(135deg, #a855f7, #ec4899); border: none;">
+            <span>+ Add Extra Member</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 1: THE 8 ORIGINAL FOUNDERS -->
+    <section class="section-shell" id="foundersSection" style="padding-top: 0;">
+      <div class="section-heading-center" style="margin-bottom: 2rem;">
+        <p class="eyebrow" style="color: var(--neon-gold); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.3);">
+          EST. SINCE DAY ONE &bull; 8 ORIGINAL FOUNDERS
+        </p>
+        <h2 class="section-title">The <span class="shiny-gradient-text">Original 8</span></h2>
+        <p class="section-subtitle">The eight founding pillars who created the group chat and set the benchmark for being chronically on the way.</p>
+      </div>
+
+      <div class="member-grid" id="foundersGrid">
+        <!-- Populated dynamically with the 8 original founders -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE EXTENDED CREW -->
+    <section class="section-shell" id="extendedSection">
+      <div class="section-heading-center" style="margin-bottom: 2rem;">
+        <p class="eyebrow" style="color: var(--neon-cyan); background: rgba(6, 182, 212, 0.1); border-color: rgba(6, 182, 212, 0.3);">
+          HONORARY LEGENDS &bull; EXTENDED CREW
+        </p>
+        <h2 class="section-title">The <span class="shiny-gradient-text">Extended Circle</span></h2>
+        <p class="section-subtitle">Extra members who hopped into the plans, matched the chaos, and earned their permanent spot.</p>
+      </div>
+
+      <div class="member-grid" id="extendedGrid">
+        <!-- Populated dynamically with extra / extended members -->
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: ADD EXTRA MEMBER -->
+  <dialog class="member-dialog" id="addMemberModal" aria-labelledby="addModalTitle">
+    <div style="padding: 2rem; position: relative;">
+      <button class="modal-close" type="button" id="addModalCloseBtn" aria-label="Close modal">&times;</button>
+      <p class="eyebrow" style="margin-bottom: 0.5rem; color: var(--neon-cyan);">NEW ADDITION</p>
+      <h2 id="addModalTitle" style="font-family: var(--font-display); font-size: 1.8rem; color: #ffffff; margin-bottom: 1.5rem;">
+        Add An Extra Member
+      </h2>
+      <form id="addMemberForm">
+        <div class="form-group">
+          <label for="newMemberName">Full Name</label>
+          <input type="text" id="newMemberName" class="form-input" placeholder="e.g. Karthik S" required />
+        </div>
+        <div class="form-group">
+          <label for="newMemberAbout">About / Vibe</label>
+          <input type="text" id="newMemberAbout" class="form-input" placeholder="e.g. Master of late-night chai runs and impromptu trip plans." required />
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="newMemberBday">Birthday (YYYY-MM-DD)</label>
+            <input type="date" id="newMemberBday" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="newMemberColor">Avatar Accent Color</label>
+            <select id="newMemberColor" class="form-input">
+              <option value="coral">Coral / Orange</option>
+              <option value="lilac">Lilac / Purple</option>
+              <option value="cyan">Cyan / Teal</option>
+              <option value="pink">Hot Pink</option>
+              <option value="yellow">Warm Yellow</option>
+              <option value="mint">Mint Green</option>
+              <option value="sky">Sky Blue</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button class="star-border-btn magnet-target" type="submit">
+            <span class="star-border-btn-inner" style="background: linear-gradient(135deg, #a855f7, #ec4899); border: none;">
+              <span>Welcome to the Gang</span>
+              <span aria-hidden="true">🎉</span>
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- POPUP MEMBER STORY MODAL -->
+  <dialog class="member-dialog" id="memberModal" aria-labelledby="modal-real-name">
+    <div class="modal-inner">
+      <div class="modal-photo-wrap">
+        <div id="modalPhotoContainer"></div>
+      </div>
+      <div class="modal-content">
+        <button class="modal-close" type="button" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+        <p class="eyebrow" id="modalRoleBadge" style="margin-bottom: 0.75rem; color: var(--neon-gold);">OFFICIAL DOSSIER</p>
+        <h2 id="modal-real-name" style="font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: #ffffff; margin-bottom: 0.5rem;"></h2>
+        <p id="modal-birthday-date" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--neon-cyan); margin-bottom: 1.25rem;"></p>
+        <p id="modal-about" style="color: var(--text-muted); line-height: 1.8; font-size: 1.05rem;"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-huge-name" data-group-name>Group Name Loading</div>
+    <p class="footer-love">Made with <span>❤️</span> for the gang &bull; Forever & Always</p>
+    <div>
+      <a href="#top" class="back-to-top-btn magnet-target" aria-label="Back to top">↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>
