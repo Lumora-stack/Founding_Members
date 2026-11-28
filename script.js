@@ -133,7 +133,7 @@
     window.addEventListener("resize", resizeSparkCanvas);
 
     window.addEventListener("click", (e) => {
-      const colors = ["#a855f7", "#ec4899", "#06b6d4", "#ffffff", "#38bdf8"];
+      const colors = ["#547d9f", "#b44f5b", "#739eb7", "#f1e9db", "#d3b27a"];
       for (let i = 0; i < 14; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 1.5 + Math.random() * 4.5;
@@ -207,7 +207,7 @@
         height * 0.35,
         width * 0.45
       );
-      g1.addColorStop(0, "rgba(168, 85, 247, 0.18)");
+      g1.addColorStop(0, "rgba(84, 125, 159, 0.18)");
       g1.addColorStop(1, "transparent");
       aCtx.fillStyle = g1;
       aCtx.fillRect(0, 0, width, height);
@@ -220,7 +220,7 @@
         height * 0.5,
         width * 0.4
       );
-      g2.addColorStop(0, "rgba(236, 72, 153, 0.15)");
+      g2.addColorStop(0, "rgba(180, 79, 91, 0.15)");
       g2.addColorStop(1, "transparent");
       aCtx.fillStyle = g2;
       aCtx.fillRect(0, 0, width, height);
@@ -233,7 +233,7 @@
         height * 0.8,
         width * 0.5
       );
-      g3.addColorStop(0, "rgba(6, 182, 212, 0.12)");
+      g3.addColorStop(0, "rgba(115, 158, 183, 0.12)");
       g3.addColorStop(1, "transparent");
       aCtx.fillStyle = g3;
       aCtx.fillRect(0, 0, width, height);
@@ -333,8 +333,8 @@
 
     const geom = new THREE.IcosahedronGeometry(1.15, 4);
     const mat = new THREE.MeshStandardMaterial({
-      color: 0x9333ea,
-      emissive: 0x4f46e5,
+      color: 0x547d9f,
+      emissive: 0x293d58,
       emissiveIntensity: 0.5,
       roughness: 0.15,
       metalness: 0.85,
@@ -347,8 +347,8 @@
 
     const innerGeom = new THREE.SphereGeometry(0.85, 32, 32);
     const innerMat = new THREE.MeshStandardMaterial({
-      color: 0xec4899,
-      emissive: 0x06b6d4,
+      color: 0xb44f5b,
+      emissive: 0x739eb7,
       emissiveIntensity: 0.65,
       roughness: 0.2,
       metalness: 0.5,
@@ -356,15 +356,15 @@
     const innerSphere = new THREE.Mesh(innerGeom, innerMat);
     scene.add(innerSphere);
 
-    const light1 = new THREE.PointLight(0xa855f7, 2.5, 50);
+    const light1 = new THREE.PointLight(0x6689a5, 2.5, 50);
     light1.position.set(2, 3, 4);
     scene.add(light1);
 
-    const light2 = new THREE.PointLight(0x06b6d4, 2.5, 50);
+    const light2 = new THREE.PointLight(0xb44f5b, 2.5, 50);
     light2.position.set(-3, -2, 2);
     scene.add(light2);
 
-    const ambLight = new THREE.AmbientLight(0x1e1b4b, 1.2);
+    const ambLight = new THREE.AmbientLight(0x28374a, 1.2);
     scene.add(ambLight);
 
     let targetRotX = 0;
@@ -501,7 +501,7 @@
         particleCount: 22,
         spread: 60,
         origin: { y: 0.7 },
-        colors: ["#a855f7", "#ec4899", "#06b6d4"],
+        colors: ["#547d9f", "#b44f5b", "#d3b27a"],
       });
     }
   });
@@ -555,8 +555,8 @@
 
     if (member.role === "Original Founder" || member.founderNumber) {
       tag.style.color = "var(--neon-gold)";
-      tag.style.background = "rgba(251, 191, 36, 0.12)";
-      tag.style.border = "1px solid rgba(251, 191, 36, 0.25)";
+      tag.style.background = "rgba(211, 178, 122, 0.14)";
+      tag.style.border = "1px solid rgba(211, 178, 122, 0.28)";
     }
 
     card.append(glare, photo, title, tag);
@@ -767,9 +767,10 @@
   function renderMembersPage() {
     if (!foundersGrid && !extendedGrid) return;
     const crew = getAllCrew();
+    const extendedMembers = extendedGrid?.dataset.showExtended === "false" ? [] : crew.extended;
 
     if (totalMembersCount) {
-      totalMembersCount.textContent = crew.all.length;
+      totalMembersCount.textContent = crew.founders.length + extendedMembers.length;
     }
 
     // 1. Render Original 8 Founders
@@ -783,9 +784,16 @@
     // 2. Render Extended Crew
     if (extendedGrid) {
       extendedGrid.replaceChildren();
-      crew.extended.forEach((ext) => {
-        extendedGrid.append(buildTiltedCard(ext));
-      });
+      if (extendedMembers.length) {
+        extendedMembers.forEach((ext) => {
+          extendedGrid.append(buildTiltedCard(ext));
+        });
+      } else {
+        const emptyState = document.createElement("p");
+        emptyState.className = "empty-crew-state";
+        emptyState.textContent = "The extended crew is ready for new members.";
+        extendedGrid.append(emptyState);
+      }
     }
   }
 
@@ -834,13 +842,13 @@
     const cakeGroup = new THREE.Group();
 
     const bGeom = new THREE.CylinderGeometry(1.2, 1.2, 0.6, 32);
-    const bMat = new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.3, metalness: 0.1 });
+    const bMat = new THREE.MeshStandardMaterial({ color: 0xb44f5b, roughness: 0.3, metalness: 0.1 });
     const bMesh = new THREE.Mesh(bGeom, bMat);
     bMesh.position.y = -0.3;
     cakeGroup.add(bMesh);
 
     const tGeom = new THREE.CylinderGeometry(0.8, 0.8, 0.5, 32);
-    const tMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, roughness: 0.3, metalness: 0.1 });
+    const tMat = new THREE.MeshStandardMaterial({ color: 0x547d9f, roughness: 0.3, metalness: 0.1 });
     const tMesh = new THREE.Mesh(tGeom, tMat);
     tMesh.position.y = 0.25;
     cakeGroup.add(tMesh);
@@ -857,13 +865,13 @@
       cakeGroup.add(candle);
 
       const flameGeom = new THREE.ConeGeometry(0.05, 0.12, 16);
-      const flameMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+      const flameMat = new THREE.MeshBasicMaterial({ color: 0xd3b27a });
       const flame = new THREE.Mesh(flameGeom, flameMat);
       flame.position.set(cx, 0.9, cz);
       cakeGroup.add(flame);
     }
 
-    const balloonColors = [0x06b6d4, 0xec4899, 0xa855f7, 0xfbbf24];
+    const balloonColors = [0x739eb7, 0xb44f5b, 0x547d9f, 0xd3b27a];
     for (let b = 0; b < 4; b++) {
       const bGeom = new THREE.SphereGeometry(0.28, 24, 24);
       const bMat = new THREE.MeshStandardMaterial({ color: balloonColors[b], roughness: 0.2, metalness: 0.3 });
@@ -878,7 +886,7 @@
     cLight.position.set(2, 4, 3);
     cScene.add(cLight);
 
-    const cLight2 = new THREE.PointLight(0x06b6d4, 1.5, 50);
+    const cLight2 = new THREE.PointLight(0x739eb7, 1.5, 50);
     cLight2.position.set(-3, 2, -2);
     cScene.add(cLight2);
 
@@ -927,8 +935,8 @@
               <img src="${nextMember.photo}" alt="${nextMember.name}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'" />
             </div>
             <div>
-              <p class="eyebrow" style="color: var(--neon-pink); background: rgba(236, 72, 153, 0.1);">NEXT CELEBRATION IS FOR</p>
-              <h2 style="font-family: var(--font-display); font-size: 2rem; color: #ffffff;">${nextMember.name}</h2>
+              <p class="eyebrow" style="color: var(--neon-pink); background: rgba(180, 79, 91, 0.12);">NEXT CELEBRATION IS FOR</p>
+              <h2 style="font-family: var(--font-display); font-size: 2rem; color: var(--text-primary);">${nextMember.name}</h2>
               <p style="color: var(--text-dim); font-size: 0.9rem;">${nextMember.role || "Gang Member"} &bull; ${monthNames[m - 1]} ${d}</p>
             </div>
           </div>
@@ -995,7 +1003,7 @@
       const nick = document.createElement("h3");
       nick.style.fontFamily = "var(--font-display)";
       nick.style.fontSize = "1.1rem";
-      nick.style.color = "#ffffff";
+      nick.style.color = "var(--text-primary)";
       nick.textContent = member.name;
 
       const dateText = document.createElement("p");
